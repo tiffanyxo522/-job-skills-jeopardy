@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSSS 140 • Job Skills Jeopardy</title>
+<style>
+:root{--bg:#08172e;--board:#102f65;--tile:#174a9b;--tile-hover:#245fc0;--gold:#ffd66d;--text:#f4f7ff;--muted:#c0cfe8;--outline:#7bcaff;--shadow:0 12px 28px rgba(0,0,0,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 30% -10%,#1d4279 0,#0b1e3d 45%,var(--bg) 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--outline);outline-offset:3px}
+.wrap{width:min(1320px,96%);margin:0 auto;padding:22px 0 34px}
+.top{text-align:center;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:.85rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}.top h1{margin:5px 0 6px;font-size:clamp(2rem,4vw,3.25rem);letter-spacing:.01em}.top p{color:var(--muted);font-size:1rem;margin:0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:18px 0}.scoreboards{display:flex;gap:10px;flex-wrap:wrap}.team{background:#102a52;border:1px solid #4265a0;border-radius:14px;padding:11px 15px;min-width:188px;display:flex;align-items:center;gap:12px}.team input{background:transparent;color:white;border:0;border-bottom:1px dashed #829ac6;max-width:118px;width:118px;padding:3px;font-weight:700}.team .pts{font-weight:800;color:var(--gold);font-size:1.45rem;min-width:35px;text-align:right}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.subbutton{border-radius:10px;border:1px solid #6080b0;background:#142e58;color:white;padding:10px 14px;font-weight:700}.subbutton:hover{background:#204779}.counter{color:var(--muted);font-weight:700;font-size:.9rem}
+.board-scroll{overflow-x:auto;padding:3px 0 13px}.board{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:9px;min-width:840px}.category{background:#071d47;border:2px solid #2f5592;border-radius:12px;min-height:91px;display:grid;place-items:center;text-align:center;padding:12px 8px;color:white;font-weight:800;text-transform:uppercase;font-size:clamp(.93rem,1.7vw,1.22rem);line-height:1.3}.tile{background:linear-gradient(155deg,#1a52a9,#113f87);border:2px solid #3d74cb;border-radius:10px;color:var(--gold);min-height:104px;font-size:2.15rem;font-weight:900;text-shadow:1px 2px rgba(0,0,0,.35);box-shadow:var(--shadow);transition:background .14s,transform .14s}.tile:hover:not(:disabled){background:var(--tile-hover);transform:translateY(-2px)}.tile:disabled,.tile.done{background:#142947;color:#6884af;box-shadow:none;border-color:#24456c;cursor:default;opacity:.6}
+.instructions{margin:15px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}.instructions strong{color:white}
+.overlay{position:fixed;inset:0;background:rgba(2,9,22,.83);display:none;justify-content:center;align-items:center;padding:18px;z-index:3}.overlay.show{display:flex}.modal{width:min(760px,100%);background:#f8fbff;color:#132540;border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 30px 80px #0009;max-height:94vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.modalhead .tag{color:#28559a;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em;font-weight:800}.close{border:0;background:#e5ebf4;border-radius:10px;color:#12233c;font-size:1.5rem;width:40px;height:40px}.question{font-size:clamp(1.5rem,3.2vw,2.15rem);font-weight:800;line-height:1.3;margin:30px 0}.hint{color:#526782;font-size:.9rem;margin:10px 0 0}.reveal{background:#174a9b;border:0;border-radius:12px;color:white;font-size:1.05rem;font-weight:800;padding:13px 20px;width:100%}.answer-panel{display:none;background:#eaf3ff;border:2px solid #b5d0f6;border-radius:13px;padding:18px 20px;margin:20px 0}.answer-panel.show{display:block}.answer-panel .anslabel{text-transform:uppercase;font-size:.78rem;letter-spacing:.09em;color:#2356a1;font-weight:900}.answer-panel p{font-size:1.22rem;font-weight:700;line-height:1.45;margin:8px 0}.answer-panel small{font-size:.92rem;color:#344d6b;line-height:1.4}.award{display:none;gap:10px;flex-wrap:wrap;margin-top:18px}.award.show{display:flex}.award button{border:0;border-radius:10px;padding:12px 15px;font-weight:800;flex:1;min-width:145px}.award-team{background:#174a9b;color:white}.award-team:hover{background:#225fbb}.award-skip{background:#e4eaf3;color:#203a5b}.foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px;color:#536880;font-size:.85rem}
+@media(max-width:700px){.wrap{width:96%;padding-top:14px}.toolbar{justify-content:center}.scoreboards{width:100%;justify-content:center}.team{min-width:145px;flex:1;padding:9px}.team input{max-width:95px;width:95px}.board{min-width:750px;gap:7px}.tile{min-height:85px}.category{min-height:83px}.top h1{font-size:1.8rem}.modal{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="eyebrow">DSSS 140 • Semester Review</div><h1>Job Skills Jeopardy!</h1><p>Explore careers • Set goals • Find jobs • Build resumes • Practice interviews</p></header>
+ <section class="toolbar" aria-label="Team scores and game controls">
+  <div class="scoreboards"><div class="team"><div><label for="team1">Team 1</label><br><input id="team1" aria-label="Team 1 name" value="Team 1"></div><div class="pts" id="score1" aria-live="polite">0</div></div><div class="team"><div><label for="team2">Team 2</label><br><input id="team2" aria-label="Team 2 name" value="Team 2"></div><div class="pts" id="score2" aria-live="polite">0</div></div></div>
+  <div class="toolbar-actions"><span class="counter" id="counter" aria-live="polite">0 / 25 answered</span><button class="subbutton" id="undo" type="button">Undo Last</button><button class="subbutton" id="reset" type="button">Reset Game</button></div>
+ </section>
+ <main><div class="board-scroll"><div class="board" id="board" aria-label="Jeopardy question board"></div></div></main>
+ <p class="instructions"><strong>How to play:</strong> Choose a category and point value. Read the question together, then select <strong>Show Answer</strong>. Give points to Team 1 or Team 2, or mark the question complete without points. You can rename the teams above. This is a review activity, so students can answer aloud, type, or use their preferred communication method.</p>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-question">
+ <div class="modal"><div class="modalhead"><span class="tag" id="modal-category"></span><button class="close" id="close" type="button" aria-label="Close question">×</button></div>
+  <div class="question" id="modal-question"></div><button class="reveal" id="reveal" type="button">Show Answer</button><section class="answer-panel" id="answer-panel"><div class="anslabel">Suggested answer</div><p id="answer"></p><small id="explanation"></small></section>
+  <div class="award" id="award"><button class="award-team" id="award1" type="button">+ Points: Team 1</button><button class="award-team" id="award2" type="button">+ Points: Team 2</button><button class="award-skip" id="skip" type="button">No Points / Done</button></div>
+  <div class="foot"><span>Answers may be given in students' own words.</span><span id="value"></span></div>
+ </div>
+</div>
+<script>
+const data = [
+ {category:'Careers & Interests',items:[
+  {q:'What is a career interest?',a:'Something you enjoy doing or want to learn more about.',why:'Interests can give you ideas about jobs to explore.'},
+  {q:'Name one job for someone who enjoys helping people.',a:'Examples: customer service worker, classroom aide, or receptionist.',why:'More than one reasonable answer is correct.'},
+  {q:'What does a Holland Code interest assessment help you discover?',a:'Types of work activities and careers you may enjoy.',why:'A career interest assessment suggests ideas; it does not choose your career.'},
+  {q:'Name one thing to consider when deciding whether a job fits you.',a:'Examples: tasks, interests, schedule, transportation, environment, or support needs.',why:'Job fit involves more than just a job title.'},
+  {q:'What is one difference between an interest and a skill?',a:'An interest is something you like; a skill is something you can do or are learning to do.',why:'You can enjoy something while still learning the skill.'}
+ ]},
+ {category:'Goals, Values & Supports',items:[
+  {q:'What is a goal?',a:'Something you want to work toward.',why:'A goal might be learning a skill or getting a job.'},
+  {q:'Give one example of a work value.',a:'Examples: helping others, having a routine, being respected, learning, or earning money.',why:'Work values describe what matters to you in a job.'},
+  {q:'What is one small step toward getting a job?',a:'Examples: search for jobs, practice a skill, finish a resume, or practice an interview.',why:'Big goals can be broken into manageable steps.'},
+  {q:'Name one support that can help someone succeed at work.',a:'Examples: written directions, visual checklist, reminders, extra practice, or job coaching.',why:'Different people use different workplace supports.'},
+  {q:'If your occupational goal changes after learning about a job, is that okay? Explain.',a:'Yes. Career goals can change as you learn more about yourself and different jobs.',why:'A career goal is a guide, not a permanent decision.'}
+ ]},
+ {category:'Job Search & Applications',items:[
+  {q:'Name one website where people can search for jobs.',a:'Examples: Indeed, CalJOBS, CareerOneStop, LinkedIn, or an employer’s website.',why:'Job opportunities can be found in more than one place.'},
+  {q:'What does “required” mean in a job posting?',a:'Something the employer says you must have or be able to do.',why:'“Preferred” means the employer would like it, but it may not be required.'},
+  {q:'Name two things to check in a job posting before applying.',a:'Examples: location, schedule, duties, pay, required skills, and how to apply.',why:'Checking details helps you decide whether a job may fit.'},
+  {q:'What document can you upload when an online job application asks about your skills and experience?',a:'Your resume.',why:'Keep the resume updated and review it before uploading.'},
+  {q:'What should you do before pressing “Submit Application”?',a:'Read the directions, check your information, and proofread your answers.',why:'It is okay to ask someone for help before submitting.'}
+ ]},
+ {category:'True or False',items:[
+  {q:'True or False: A career interest test tells you the only job you are allowed to have.',a:'False.',why:'The results are suggestions, not rules.'},
+  {q:'True or False: Volunteer experience and class projects can be useful on a first resume.',a:'True.',why:'Describe real activities and skills accurately.'},
+  {q:'True or False: You should put your Social Security number and photo on your resume.',a:'False.',why:'Keep private information off a resume; photos are generally not needed for U.S. job applications.'},
+  {q:'True or False: It is okay to ask an interviewer to repeat a question.',a:'True.',why:'You can politely ask for clarification or extra time to think.'},
+  {q:'True or False: You should invent a past job if you have never worked before.',a:'False.',why:'A resume must be truthful. Include genuine skills, school work, or volunteering instead.'}
+ ]},
+ {category:'How Would You Respond?',items:[
+  {q:'An employer asks, “Tell me about yourself.” What is one good thing to say?',a:'Share a strength, an interest, or a skill related to the job.',why:'Example: “I am organized, I like helping others, and I am learning customer service skills.”'},
+  {q:'You do not understand instructions at work. What could you say?',a:'“Could you please show me how to do that?” or “Can you repeat the directions?”',why:'Asking for clarification is a useful work skill.'},
+  {q:'You see a job you like, but the posting says “experience preferred.” What could you do?',a:'Read the required qualifications and consider applying if you meet them; ask for help if unsure.',why:'Preferred experience is not always mandatory.'},
+  {q:'An interviewer asks, “What is one of your strengths?” How could you respond?',a:'Name a true strength and give a short example.',why:'Example: “I follow directions carefully when completing class activities.”'},
+  {q:'An interviewer ends the interview. What is a polite response?',a:'“Thank you for meeting with me today.”',why:'A short, respectful closing is enough.'}
+ ]}
+];
+let state={scores:[0,0],done:new Set(),history:[],active:null};
+const board=document.getElementById('board'),overlay=document.getElementById('overlay'),reveal=document.getElementById('reveal'),panel=document.getElementById('answer-panel'),award=document.getElementById('award');
+const pointValues=[100,200,300,400,500];
+function render(){board.innerHTML='';data.forEach((c,ci)=>{const h=document.createElement('div');h.className='category';h.textContent=c.category;board.append(h)});for(let ri=0;ri<5;ri++)data.forEach((c,ci)=>{const id=ci+'-'+ri;const b=document.createElement('button');b.className='tile'+(state.done.has(id)?' done':'');b.textContent=state.done.has(id)?'✓':pointValues[ri];b.disabled=state.done.has(id);b.setAttribute('aria-label',c.category+', '+pointValues[ri]+' points'+(state.done.has(id)?', completed':''));b.addEventListener('click',()=>openQuestion(ci,ri));board.append(b)});document.getElementById('score1').textContent=state.scores[0];document.getElementById('score2').textContent=state.scores[1];document.getElementById('counter').textContent=state.done.size+' / 25 answered';}
+function openQuestion(ci,ri){const x=data[ci].items[ri];state.active={ci,ri,id:ci+'-'+ri,pts:pointValues[ri]};document.getElementById('modal-category').textContent=data[ci].category+' • '+pointValues[ri]+' points';document.getElementById('modal-question').textContent=x.q;document.getElementById('answer').textContent=x.a;document.getElementById('explanation').textContent=x.why;document.getElementById('value').textContent=pointValues[ri]+' points';panel.classList.remove('show');award.classList.remove('show');reveal.hidden=false;overlay.classList.add('show');document.getElementById('close').focus()}
+function close(){overlay.classList.remove('show');state.active=null}
+function complete(team){if(!state.active)return;const {id,pts}=state.active;state.done.add(id);if(team!==null)state.scores[team]+=pts;state.history.push({id,pts,team});close();render()}
+reveal.addEventListener('click',()=>{panel.classList.add('show');award.classList.add('show');reveal.hidden=true});document.getElementById('close').addEventListener('click',close);document.getElementById('skip').addEventListener('click',()=>complete(null));document.getElementById('award1').addEventListener('click',()=>complete(0));document.getElementById('award2').addEventListener('click',()=>complete(1));
+document.getElementById('undo').addEventListener('click',()=>{const last=state.history.pop();if(!last)return;state.done.delete(last.id);if(last.team!==null)state.scores[last.team]-=last.pts;render()});document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Reset all questions and team scores?'))return;state={scores:[0,0],done:new Set(),history:[],active:null};document.getElementById('team1').value='Team 1';document.getElementById('team2').value='Team 2';close();render()});
+for(const i of [1,2])document.getElementById('team'+i).addEventListener('input',()=>{document.getElementById('award'+i).textContent='+ Points: '+(document.getElementById('team'+i).value||'Team '+i)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('show'))close()});render();
+</script>
+</body>
+</html>
